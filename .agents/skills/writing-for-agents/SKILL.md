@@ -20,7 +20,7 @@ If the desired behavior can be enforced mechanically, prefer a formatter, linter
 
 ## Put guidance at the right level
 
-- Put broad operating principles in the root `AGENTS.md`.
+- Put broad operating principles in the root `AGENTS.md` (Claude reads it through `CLAUDE.md`).
 - Put project- or directory-specific facts in the nearest applicable instructions.
 - Put reusable, task-specific workflows in a skill.
 - Put substantial branch-specific detail in a referenced file loaded only for that branch.

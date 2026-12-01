@@ -1,6 +1,7 @@
 ---
 name: handoff
-description: Create a compact, redacted handoff document that lets a fresh agent continue the current work. Use only when the user explicitly invokes `$handoff` or asks to prepare context for another agent or session.
+description: Create a compact, redacted handoff document that lets a fresh agent continue the current work. Use only when the user explicitly invokes `/handoff` (Claude) or `$handoff` (Codex) or asks to prepare context for another agent or session.
+disable-model-invocation: true
 ---
 
 # Handoff
@@ -14,7 +15,7 @@ Write a concise Markdown handoff that captures the current conversation and work
 3. Inspect relevant workspace state when needed to make the handoff accurate. Do not perform unrelated implementation work.
 4. Reference existing PRDs, plans, ADRs, issues, commits, diffs, and other artifacts by path or URL instead of duplicating their contents.
 5. Redact secrets, tokens, passwords, private credentials, and personally identifiable information. Never copy `.env` values or other sensitive data.
-6. Save the document in the operating system's temporary directory, never in the current workspace. Use a clear filename such as `codex-handoff-YYYYMMDD-HHmm.md` and avoid overwriting an existing file.
+6. Save the document in the operating system's temporary directory, never in the current workspace. Use a clear filename such as `handoff-YYYYMMDD-HHmm.md` and avoid overwriting an existing file.
 7. Return the absolute path to the saved document and a one-sentence summary.
 
 ## Document structure

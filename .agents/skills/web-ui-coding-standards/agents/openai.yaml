@@ -1,4 +1,4 @@
 interface:
   display_name: "Web UI Coding Standards"
-  short_description: "Build consistent Nuxt interfaces with Tailwind"
-  default_prompt: "Use $web-ui-coding-standards to implement this Nuxt interface with Tailwind CSS, project Toast/Confirm patterns, and Lucide Icons."
+  short_description: "Build consistent Vue 3 + Vite interfaces"
+  default_prompt: "Use $web-ui-coding-standards to implement this Vue 3 + Vite interface with the project's plain CSS tokens and accessible SVG scenes."

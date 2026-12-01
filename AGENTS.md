@@ -97,7 +97,7 @@ These guidelines are working when agents make fewer unnecessary changes, preserv
 ## Project Context: Nuclear Energy Lab
 
 - This repository is for a Thai-language nuclear physics learning website. Before implementation, read [the project requirements](doc/nuclear-energy-lab-requirements.md) for scope, physics assumptions, accessibility, verification, and delivery requirements.
-- The web app uses Vue 3, TypeScript, and Vite with an in-browser simulation and no backend. Use the existing npm scripts and patterns in `src/` before adding tooling.
+- The web app uses Vue 3, TypeScript, and Vite with a canvas animation and no backend. Use the existing npm scripts and patterns in `src/` before adding tooling.
 - For Vue interface work, follow `.agents/skills/web-ui-coding-standards/SKILL.md` and its relevant references.
 - Build and verify locally. Do not use ChatGPT Sites or create a Site; do not deploy or publish automatically. The user handles deployment.
-- Project-local skills are in `.agents/skills/`. Load the relevant skill for the current task rather than applying every workflow to every request.
+- Project-local skills are in `.agents/skills/` (Claude Code sees them via the `.claude/skills` symlink). Load the relevant skill for the current task rather than applying every workflow to every request.
