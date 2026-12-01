@@ -1,6 +1,6 @@
 /**
  * The life of one neutron in a PWR fuel lattice, for a step-by-step scene.
- * Fate shares come from the DOE Fundamentals Handbook (DOE-HDBK-1019/2-93, Module 3) worked example:
+ * Fate shares come from the DOE Fundamentals Handbook (DOE-HDBK-1019/2-93, Module 3, page NP-03-13) worked example:
  * 10,000 neutrons start a generation; fast fission of U-238 adds 310 (ε = 1.031), then
  * Lf = 0.889, p = 0.803, Lt = 0.905, f = 0.751, η = 2.012.
  * The fuel absorptions (5,002) are split into fission / no fission with η/ν, taking ν = 2.43 for U-235.

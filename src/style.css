@@ -281,3 +281,39 @@ h1 em { color: var(--teal); font-style: normal; }
   .fuel-stage .label { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .zoom-enter-active, .zoom-leave-active, .spider { transition: none; } }
+.enrich-stage { aspect-ratio: 640 / 330; }
+.enrich-stage .muted-lbl { fill: var(--muted); font-weight: 400; }
+.drum { fill: #eef2f3; stroke: #7d888c; stroke-width: 3; }
+.drum-inner { fill: none; stroke: #b9c1c5; stroke-dasharray: 4 4; }
+.enrich-balance { margin-top: 16px; }
+.enrich-balance h2 { margin: 0; padding: 12px 14px 0; font-size: 17px; }
+.enrich-balance > .muted { margin: 0; padding: 10px 14px 14px; line-height: 1.6; }
+.enrich-controls { grid-template-columns: 1fr 1fr; border-bottom: 0; }
+.balance-rows { display: grid; gap: 8px; padding: 6px 14px; }
+.balance-row { display: grid; grid-template-columns: 210px 1fr 130px; align-items: center; gap: 10px; }
+.balance-name, .balance-num { display: grid; font-size: 14px; }
+.balance-name small, .balance-num small { color: var(--muted); font-size: 12px; }
+.balance-num { font-family: var(--mono); text-align: right; }
+.kg-blocks { display: flex; flex-wrap: wrap; gap: 3px; }
+.kg { display: block; width: 22px; height: 22px; border-radius: 3px; }
+.kg.natural { background: #a9b2ae; }
+.kg.product { background: var(--proton); }
+.kg.tails { background: #6f7a76; }
+@media (max-width: 700px) {
+  .enrich-controls { grid-template-columns: 1fr; }
+  .balance-row { grid-template-columns: 1fr auto; }
+  .balance-row .kg-blocks { grid-column: 1 / -1; grid-row: 2; }
+  .enrich-stage .side-info { display: none; }
+}
+.enrich-chart { padding: 6px 14px 0; }
+.target-line { stroke: var(--hot); stroke-dasharray: 5 4; }
+.chart .target-text { fill: var(--hot); }
+.drum.spinning { stroke-dasharray: 18 10; animation: rim-spin .6s linear infinite; }
+@keyframes rim-spin { to { stroke-dashoffset: -28; } }
+.pipe-line { stroke: #b9c1c5; stroke-width: 8; stroke-linecap: round; }
+.enrich-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 10px 14px 0; list-style: none; font-size: 13px; }
+.enrich-steps li { display: flex; align-items: center; gap: 6px; padding: 4px 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; }
+.enrich-steps li span { font-family: var(--mono); }
+.enrich-steps li.active { color: #fff; border-color: var(--teal); background: var(--teal); }
+.enrich-note { margin: 0; padding: 8px 14px 12px; }
+@media (prefers-reduced-motion: reduce) { .drum.spinning { animation: none; } }
