@@ -7,9 +7,9 @@ import PwrScene from './scenes/PwrScene.vue'
 
 const chapters = [
   { id: 'fuel', title: 'เชื้อเพลิง: จากเม็ดถึงแกน', component: FuelScene },
-  { id: 'pwr', title: 'โรงไฟฟ้า PWR', component: PwrScene },
   { id: 'neutron', title: 'ชีวิตนิวตรอนหนึ่งตัว', component: NeutronScene },
   { id: 'chain', title: 'ลูกโซ่และความร้อน', component: ChainScene },
+  { id: 'pwr', title: 'โรงไฟฟ้า PWR', component: PwrScene },
 ] as const
 const current = ref(0)
 const go = (index: number) => {
