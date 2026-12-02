@@ -185,12 +185,12 @@ const coreNaturalTonnes = computed(() => (inventory('core').uraniumKg * balance.
           </select>
         </label>
       </div>
-      <div class="plant-controls enrich-controls">
-        <div class="slider">เริ่มจาก <output>ยูเรเนียมธรรมชาติ {{ fmt(NATURAL * 100, 2) }}%</output></div>
-        <label class="slider">เป้า U-235 <output>{{ fmt(targetPct) }}%</output>
-          <input v-model.number="targetPct" type="range" min="1" :max="MAX_TARGET * 100" step="0.1" />
-          <p>สูงสุด {{ MAX_TARGET * 100 }}% ตามช่วงเชื้อเพลิงโรงไฟฟ้า</p>
-        </label>
+      <div class="enrich-settings">
+        <span>เริ่มจาก ยูเรเนียมธรรมชาติ <b>{{ fmt(NATURAL * 100, 2) }}%</b></span>
+        <label for="enrich-target">เป้า U-235</label>
+        <input id="enrich-target" v-model.number="targetPct" type="range" min="1" :max="MAX_TARGET * 100" step="0.1" aria-describedby="enrich-target-help" />
+        <output for="enrich-target">{{ fmt(targetPct) }}%</output>
+        <small id="enrich-target-help">สูงสุด {{ MAX_TARGET * 100 }}% (เชื้อเพลิงโรงไฟฟ้า)</small>
       </div>
 
       <ol class="enrich-steps" aria-label="ขั้นตอนในหนึ่งขั้น">

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onDeactivated, onMounted, onUnmounted, ref } from 'vue'
-import { addNeutron, advance, createSim, FIELD, FISSION_ENERGY_J, fissionsIn, heatFraction, isSettled, MAX_ABSORB_RATE } from '../models/fission.js'
+import { addNeutron, advance, COOLING_RATE, createSim, FIELD, FISSION_ENERGY_J, fissionsIn, heatFraction, isSettled, MAX_ABSORB_RATE } from '../models/fission.js'
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 const playing = ref(false)
 const speed = ref(1)
 const absorbPercent = ref(20)
-const stats = ref({ fissions: 0, rate: 0, trend: 'none' as Trend, moving: 1, absorbed: 0, escaped: 0, heat: 0, settled: false })
+const stats = ref({ fissions: 0, rate: 0, trend: 'none' as Trend, moving: 1, absorbed: 0, escaped: 0, heat: 0, storedJ: 0, coolW: 0, settled: false })
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type Trend = 'none' | 'up' | 'steady' | 'down'
@@ -130,6 +130,8 @@ const syncStats = () => {
     absorbed: sim.counts.absorbed,
     escaped: sim.counts.escaped,
     heat: heatFraction(sim),
+    storedJ: sim.heat * FISSION_ENERGY_J,
+    coolW: COOLING_RATE * sim.heat * FISSION_ENERGY_J,
     settled: isSettled(sim),
   }
 }
@@ -196,6 +198,13 @@ const energyText = computed(() => {
   const exp = Math.floor(Math.log10(joules))
   return `${(joules / 10 ** exp).toFixed(1)} × 10${superscript(exp)} J`
 })
+// SI prefix so tiny energies read as 641 pJ rather than 6.41 × 10⁻¹⁰ J
+const si = (v: number, unit: string) => {
+  if (!v) return `0 ${unit}`
+  const [scale, prefix] = ([[1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']] as const).find(([k]) => v >= k) ?? [1e-12, 'p']
+  return `${Number((v / scale).toPrecision(3)).toLocaleString('th-TH')} ${prefix}${unit}`
+}
+const genW = computed(() => stats.value.rate * FISSION_ENERGY_J)
 const heatLevel = computed(() => (stats.value.heat < 0.15 ? 'เย็น' : stats.value.heat < 0.45 ? 'อุ่น' : stats.value.heat < 0.75 ? 'ร้อน' : 'ร้อนมาก'))
 
 const trendText: Record<Trend, string> = { none: '—', up: 'เพิ่มขึ้น', steady: 'คงที่', down: 'ลดลง' }
@@ -243,6 +252,7 @@ const caption = computed(() => {
         <div class="thermo-tube"><div class="thermo-fill" :style="{ height: `${Math.min(100, stats.heat * 100)}%` }"></div></div>
         <div class="thermo-bulb"></div>
         <strong>{{ heatLevel }}</strong>
+        <small class="thermo-j">{{ si(stats.storedJ, 'J') }}</small>
       </div>
     </div>
 
@@ -254,6 +264,8 @@ const caption = computed(() => {
       <div><dt>ถูกดูดกลืน ✕</dt><dd>{{ stats.absorbed }}</dd></div>
       <div><dt>หลุดออก</dt><dd>{{ stats.escaped }}</dd></div>
       <div><dt>พลังงานที่ปล่อย (200 MeV/ครั้ง)</dt><dd>{{ energyText }}</dd></div>
+      <div><dt>กำลังความร้อนที่เกิด *</dt><dd>{{ si(genW, 'W') }}</dd></div>
+      <div><dt>สารหล่อเย็นพาออก *</dt><dd>{{ si(stats.coolW, 'W') }}</dd></div>
     </dl>
 
     <div class="legend">
@@ -276,6 +288,7 @@ const caption = computed(() => {
     <p><b>นิวตรอนไปชนอะไร:</b> นิวตรอนใหม่ไปชน U-235 ตัวอื่นที่ยังไม่แตก ส่วนเศษนิวเคลียสที่แตกแล้ว (เช่น Kr, Ba) ไม่แตกต่อ แต่จะสลายตัวปล่อยรังสีต่อไป</p>
     <p><b>ความร้อนมาจากไหน:</b> พลังงานส่วนใหญ่อยู่ในความเร็วของเศษนิวเคลียส เมื่อมันชนอะตอมรอบข้างจนช้าลง อะตอมเหล่านั้นสั่นแรงขึ้น นั่นคืออุณหภูมิที่สูงขึ้น สารหล่อเย็นพาความร้อนออกตลอด หลอดความร้อนจึงสูงขึ้นเมื่อฟิชชันเร็วกว่าการระบาย และคงที่เมื่อเท่ากัน หลอดแสดงระดับเชิงเปรียบเทียบ ไม่ใช่องศาจริง</p>
     <p><b>นิวตรอนตัวแรกมาจากไหน:</b> ปุ่ม “ยิงนิวตรอนเพิ่ม” เป็นทางลัดของภาพนี้ ของจริงไม่มีปืนยิงนิวตรอน ในเชื้อเพลิงมีนิวตรอนเกิดเองอยู่เสมอ เช่น U-238 แตกตัวเองนาน ๆ ครั้ง และตอนเริ่มเดินเครื่องมีแท่งต้นกำเนิดนิวตรอนเล็ก ๆ ใส่ไว้ในแกนให้เครื่องวัดเห็นจำนวนนิวตรอน ตอนแท่งควบคุมสอดอยู่ นิวตรอนเหล่านี้ทำให้เกิดฟิชชันได้บ้าง แต่ลูกโซ่ดับเองทุกครั้ง (ลองเลื่อนการดูดกลืนสูงแล้วกดยิง) เมื่อดึงแท่งขึ้นจนแต่ละรุ่นมีนิวตรอนมากกว่ารุ่นก่อนเล็กน้อย นิวตรอนที่มีอยู่แล้วก็ทวีจำนวนจนเครื่องเดิน หลังเดินแล้ว นิวตรอนรุ่นต่อไปมาจากฟิชชันเอง</p>
+    <p><b>หน่วยของความร้อน:</b> ฟิชชันหนึ่งครั้งให้พลังงานราว 200 MeV = 3.2 × 10⁻¹¹ จูล ตัวเลขใต้หลอดคือความร้อนที่ยังสะสมอยู่ในวัสดุ (จูล) ส่วน “กำลังความร้อน” คือจูลต่อวินาที = วัตต์ (*นับ 1 วินาทีในภาพเป็น 1 วินาทีจริง ทั้งที่ในภาพลูกโซ่ถูกทำให้ช้าลงมาก) ฟิชชันไม่กี่สิบครั้งจึงได้แค่ระดับพิโควัตต์ (10⁻¹² W) ต้องเกิดฟิชชันราว 3 × 10¹⁰ ครั้งต่อวินาทีถึงจะได้ 1 วัตต์ และแกนปฏิกรณ์ 3,000 MW เกิดราว 10²⁰ ครั้งต่อวินาที หลอดไม่บอกเป็นองศา เพราะอุณหภูมิขึ้นกับมวลของวัสดุที่รับความร้อน ซึ่งภาพนี้ไม่ได้กำหนด</p>
     <p><b>เชื้อเพลิงในภาพ:</b> นิวเคลียสที่แตกแล้วจะถูกแทนด้วย U-235 ใหม่ในอีกไม่กี่วินาที เพราะเชื้อเพลิงจริงมีนิวเคลียสมากมหาศาล จุดในภาพเป็นแค่ตัวแทน ส่วนนิวตรอนที่หลุดออกขอบภาพคือที่หลุดออกจากเชื้อเพลิง</p>
     <p class="muted">ภาพนี้ไม่ใช่ตัวจำลองเครื่องปฏิกรณ์ ในเครื่องปฏิกรณ์จริงน้ำช่วยชะลอนิวตรอน และแท่งควบคุมคุมให้ลูกโซ่คงที่ ไม่ลุกลามแบบในภาพ</p>
   </section>

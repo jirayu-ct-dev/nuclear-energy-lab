@@ -317,3 +317,17 @@ h1 em { color: var(--teal); font-style: normal; }
 .enrich-steps li.active { color: #fff; border-color: var(--teal); background: var(--teal); }
 .enrich-note { margin: 0; padding: 8px 14px 12px; }
 @media (prefers-reduced-motion: reduce) { .drum.spinning { animation: none; } }
+.chapters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.chapters button { flex: 0 0 auto; white-space: nowrap; }
+.enrich-settings { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px; white-space: nowrap; }
+.enrich-settings b, .enrich-settings output { font: 600 14px var(--mono); }
+.enrich-settings label { margin-left: 12px; }
+.enrich-settings input { flex: 1; min-width: 120px; min-height: 32px; accent-color: var(--teal); }
+.enrich-settings small { color: var(--muted); }
+.enrich-steps { flex-wrap: nowrap; overflow-x: auto; }
+.enrich-steps li { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 700px) {
+  .enrich-settings { flex-wrap: wrap; white-space: normal; }
+  .enrich-settings label { margin-left: 0; }
+}
+.thermo-j { margin-top: 2px; color: var(--muted); font: 11px var(--mono); white-space: nowrap; }

@@ -17,6 +17,8 @@ const current = ref(0)
 const go = (index: number) => {
   current.value = index
   document.getElementById('chapter-top')?.scrollIntoView({ block: 'start' })
+  // the chapter bar scrolls sideways on narrow screens; keep the current chapter in view
+  document.querySelectorAll('.chapters button')[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
 }
 </script>
 
